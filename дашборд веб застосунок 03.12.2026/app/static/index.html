@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SrvWatch EDU — Моніторинг подій навчальних серверів</title>
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="panel header">
+    <div class="brand">
+      <img src="/static/logo.svg" alt="Логотип SrvWatch EDU" width="48" height="48">
+      <div>
+        <h1>Моніторинг подій навчальних серверів</h1>
+        <div class="muted">
+          SrvWatch EDU · Оновлено: <span id="updated">—</span>
+          · БД: <span id="engine" class="chip">—</span>
+          · <a href="/static/brandbook.html">Брендбук</a>
+        </div>
+      </div>
+    </div>
+    <form id="filters" class="filters">
+      <select id="f-server" aria-label="Сервер"><option value="">Усі сервери</option></select>
+      <select id="f-type" aria-label="Тип події"><option value="">Усі типи подій</option></select>
+      <select id="f-sev" aria-label="Мінімальна важливість">
+        <option value="">Будь-яка важливість</option>
+        <option value="2">Severity ≥ 2</option>
+        <option value="3">Severity ≥ 3</option>
+        <option value="4">Severity ≥ 4</option>
+        <option value="5">Severity = 5</option>
+      </select>
+      <button type="submit">Оновити</button>
+      <button type="button" id="reset" class="ghost">Скинути</button>
+    </form>
+  </header>
+
+  <section class="kpis">
+    <div class="panel kpi"><span>Усього подій</span><b id="k-total">—</b></div>
+    <div class="panel kpi danger"><span>Критичні (severity ≥ 4)</span><b id="k-critical">—</b><small id="k-share" class="muted"></small></div>
+    <div class="panel kpi"><span>Активні сервери</span><b id="k-servers">—</b></div>
+    <div class="panel kpi"><span>Середня важливість</span><b id="k-avg">—</b></div>
+  </section>
+
+  <section class="grid">
+    <div class="panel"><h2>Кількість подій за типами</h2><div id="c-type" class="hbars"></div></div>
+    <div class="panel"><h2>Розподіл за рівнем важливості</h2><div id="c-sev" class="vbars"></div></div>
+    <div class="panel"><h2>Динаміка подій за годинами доби</h2><svg id="c-hour" viewBox="0 0 520 170" role="img" aria-label="Лінійний графік подій за годинами"></svg></div>
+    <div class="panel"><h2>Навантаження подіями за серверами</h2>
+      <div class="legend"><i class="sw all"></i>усі події <i class="sw crit"></i>з них критичні</div>
+      <div id="c-server" class="hbars"></div></div>
+  </section>
+
+  <section class="grid bottom">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Журнал останніх подій</h2>
+        <button type="button" id="export" class="ghost small">Експорт CSV</button>
+      </div>
+      <table>
+        <thead><tr><th>ID</th><th>Сервер</th><th>Тип події</th><th>Severity</th><th>Час</th><th></th></tr></thead>
+        <tbody id="events"></tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>Додати подію</h2>
+      <form id="add" class="add">
+        <input id="a-server" placeholder="Назва сервера, напр. srv-edu-06" required maxlength="100" list="server-list">
+        <datalist id="server-list"></datalist>
+        <select id="a-type" required aria-label="Тип події"></select>
+        <select id="a-sev" required aria-label="Важливість">
+          <option value="1">1 — інформаційна</option><option value="2">2 — низька</option>
+          <option value="3" selected>3 — середня</option><option value="4">4 — висока</option>
+          <option value="5">5 — критична</option>
+        </select>
+        <button type="submit">Зберегти</button>
+        <div id="a-msg" class="muted"></div>
+      </form>
+      <p class="note muted">Усі дані синтетичні та створені лише для навчання.</p>
+    </div>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

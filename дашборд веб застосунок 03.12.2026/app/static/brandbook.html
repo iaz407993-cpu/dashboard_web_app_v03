@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Брендбук SrvWatch EDU</title>
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    .bb { max-width: 1100px; margin: 0 auto; }
+    .bb section { margin-bottom: 16px; }
+    .bb h2 { font-size: 18px; margin-bottom: 6px; }
+    .bb p { margin: 0 0 12px; color: var(--muted); }
+    .row-flex { display: flex; gap: 16px; flex-wrap: wrap; align-items: stretch; }
+    .logo-box { flex: 1; min-width: 220px; border: 1px solid var(--line); border-radius: 10px;
+                display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 22px; }
+    .logo-box.dark { background: #102a43; color: #fff; }
+    .logo-box .wordmark { font-weight: 800; font-size: 20px; letter-spacing: .03em; }
+    .logo-box .wordmark span { color: var(--crit); }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .swatch { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .swatch div { height: 70px; }
+    .swatch p { margin: 0; padding: 8px 10px; font-size: 12px; color: var(--ink); }
+    .swatch code { color: var(--muted); }
+    .type-sample { border-left: 4px solid var(--accent); padding: 4px 14px; margin: 10px 0; }
+    .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .do, .dont { border-radius: 10px; padding: 14px 18px; }
+    .do { background: #edf7ed; } .dont { background: #fdecea; }
+    .do h3, .dont h3 { margin: 0 0 8px; font-size: 14px; }
+    .do ul, .dont ul { margin: 0; padding-left: 18px; }
+    .demo { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    @media (max-width: 800px) { .rules { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="bb">
+  <header class="panel header">
+    <div class="brand">
+      <img src="/static/logo.svg" alt="Логотип" width="48" height="48">
+      <div>
+        <h1>Брендбук SrvWatch EDU</h1>
+        <div class="muted">Візуальні правила дашборду «Моніторинг подій навчальних серверів» · <a href="/">← до дашборду</a></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="panel" style="margin-top:16px">
+    <h2>1. Ідея бренду</h2>
+    <p>SrvWatch EDU — інструмент для чергового аналітика. Він має швидко показати, що відбувається на навчальних серверах
+      і де потрібне втручання. Головні принципи: <b>ясність</b> (мінімум декору, максимум даних),
+      <b>пріоритет критичного</b> (червоний колір лише для небезпечного) та <b>єдина шкала важливості 1–5</b> на всіх екранах.</p>
+  </section>
+
+  <section class="panel">
+    <h2>2. Логотип</h2>
+    <p>Знак поєднує дві стійки сервера та лінію пульсу — символ безперервного моніторингу.
+      Мінімальний розмір — 24 px, вільне поле навколо — не менше ¼ ширини знака.</p>
+    <div class="row-flex">
+      <div class="logo-box"><img src="/static/logo.svg" width="96" height="96" alt=""><div class="wordmark">SrvWatch <span>EDU</span></div><small class="muted">Основна версія</small></div>
+      <div class="logo-box dark"><img src="/static/logo.svg" width="96" height="96" alt=""><div class="wordmark">SrvWatch <span>EDU</span></div><small>На темному тлі</small></div>
+      <div class="logo-box"><img src="/static/logo.svg" width="32" height="32" alt=""><img src="/static/logo.svg" width="24" height="24" alt=""><small class="muted">Іконка: 32 і 24 px</small></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Кольори</h2>
+    <p>Основна палітра інтерфейсу:</p>
+    <div class="swatches">
+      <div class="swatch"><div style="background:#334e68"></div><p><b>Акцент</b><br><code>#334E68</code> · кнопки, стовпчики</p></div>
+      <div class="swatch"><div style="background:#1f2933"></div><p><b>Текст</b><br><code>#1F2933</code></p></div>
+      <div class="swatch"><div style="background:#6b7785"></div><p><b>Другорядний</b><br><code>#6B7785</code> · підписи</p></div>
+      <div class="swatch"><div style="background:#eef1f4"></div><p><b>Тло сторінки</b><br><code>#EEF1F4</code></p></div>
+      <div class="swatch"><div style="background:#d9dee4"></div><p><b>Лінії</b><br><code>#D9DEE4</code> · рамки</p></div>
+      <div class="swatch"><div style="background:#d64541"></div><p><b>Критичне</b><br><code>#D64541</code> · лише тривога</p></div>
+    </div>
+    <p style="margin-top:16px">Шкала важливості подій (severity). Її використовують в усіх діаграмах і таблицях:</p>
+    <div class="swatches">
+      <div class="swatch"><div style="background:#7fb77e"></div><p><b>1 — інформаційна</b><br><code>#7FB77E</code></p></div>
+      <div class="swatch"><div style="background:#b5d36b"></div><p><b>2 — низька</b><br><code>#B5D36B</code></p></div>
+      <div class="swatch"><div style="background:#f4c542"></div><p><b>3 — середня</b><br><code>#F4C542</code></p></div>
+      <div class="swatch"><div style="background:#f08a3c"></div><p><b>4 — висока</b><br><code>#F08A3C</code></p></div>
+      <div class="swatch"><div style="background:#d64541"></div><p><b>5 — критична</b><br><code>#D64541</code></p></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>4. Типографіка</h2>
+    <p>Системний шрифт (system-ui / Segoe UI / Roboto): швидко завантажується і повністю підтримує кирилицю.</p>
+    <div class="type-sample"><div style="font-size:22px;font-weight:700;text-transform:uppercase">Заголовок сторінки — 22 px, Bold, великі літери</div></div>
+    <div class="type-sample"><div style="font-size:15px;font-weight:700">Заголовок панелі — 15 px, Bold</div></div>
+    <div class="type-sample"><div style="font-size:36px;font-weight:700">128 <span style="font-size:14px;font-weight:400;color:var(--muted)">— число KPI, 36 px</span></div></div>
+    <div class="type-sample"><div>Основний текст і таблиці — 14 px, Regular</div><div class="muted">Підписи та пояснення — 13 px, колір #6B7785</div></div>
+  </section>
+
+  <section class="panel">
+    <h2>5. Компоненти</h2>
+    <p>Кнопки, позначки severity та KPI-картки:</p>
+    <div class="demo">
+      <button>Основна дія</button>
+      <button class="ghost">Другорядна</button>
+      <span class="sev sev-1">1</span><span class="sev sev-2">2</span><span class="sev sev-3">3</span><span class="sev sev-4">4</span><span class="sev sev-5">5</span>
+      <span class="chip">PostgreSQL</span>
+    </div>
+    <div class="kpis" style="margin-bottom:0">
+      <div class="panel kpi"><span>Звичайна KPI-картка</span><b>61</b></div>
+      <div class="panel kpi danger"><span>Критичний показник</span><b>27</b></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>6. Правила візуалізації</h2>
+    <div class="rules">
+      <div class="do"><h3>✓ Так</h3><ul>
+        <li>Порівняння категорій — горизонтальні стовпчики, відсортовані за спаданням.</li>
+        <li>Динаміка в часі — лінійний графік.</li>
+        <li>Severity завжди показувати кольорами шкали 1–5.</li>
+        <li>На кожній діаграмі є підписи значень.</li>
+      </ul></div>
+      <div class="dont"><h3>✕ Ні</h3><ul>
+        <li>Не використовувати червоний для некритичних даних.</li>
+        <li>Не застосовувати 3D-діаграми й тіні.</li>
+        <li>Не змінювати пропорції та кольори логотипа.</li>
+        <li>Не використовувати реальні дані — лише синтетичні.</li>
+      </ul></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
